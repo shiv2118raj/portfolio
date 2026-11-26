@@ -14,8 +14,8 @@ export function Projects() {
   );
 
   return (
-    <section id="projects" className="relative py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="relative w-full py-16 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Featured Work"
           title="Engineered Projects"

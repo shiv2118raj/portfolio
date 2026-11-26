@@ -8,8 +8,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 
 export function Certifications() {
   return (
-    <section id="certifications" className="relative py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="certifications" className="relative w-full py-16 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Credentials"
           title="Certifications"
@@ -29,34 +29,34 @@ export function Certifications() {
               variants={fadeInUp}
               whileHover={{ y: -5 }}
               transition={{ duration: 0.25 }}
-              className="group glass-panel glass-panel-hover relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6"
+              className="group glass-panel glass-panel-hover relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-teal-500/10 blur-xl transition-opacity group-hover:bg-teal-500/20"
+                className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-teal-400/15 blur-xl transition-opacity group-hover:bg-teal-400/25"
               />
 
-              <div>
-                <div className="mb-5 flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal-400/25 bg-teal-400/10 text-teal-300">
+              <div className="min-w-0">
+                <div className="mb-5 flex items-center justify-between gap-2">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-600/20 bg-teal-50 text-teal-700">
                     <BadgeCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <span className="rounded-md border border-white/[0.08] bg-[#0a0e18]/90 px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                  <span className="truncate rounded-md border border-slate-900/[0.08] bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600">
                     {cert.credentialCode}
                   </span>
                 </div>
 
-                <h3 className="font-display text-lg font-bold text-slate-50 transition-colors group-hover:text-teal-200">
+                <h3 className="font-display text-lg font-bold text-slate-900 transition-colors group-hover:text-teal-700">
                   {cert.title}
                 </h3>
-                <p className="mt-1.5 text-sm font-medium text-indigo-300">
+                <p className="mt-1.5 text-sm font-medium text-indigo-700">
                   {cert.issuer}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-white/[0.07] pt-3.5 text-xs text-slate-400">
-                <span>{cert.category}</span>
-                <span className="inline-flex items-center gap-1 text-emerald-300">
+              <div className="mt-6 flex items-center justify-between gap-2 border-t border-slate-900/[0.08] pt-3.5 text-xs text-slate-500">
+                <span className="truncate">{cert.category}</span>
+                <span className="inline-flex shrink-0 items-center gap-1 font-medium text-emerald-700">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   Completed
                 </span>

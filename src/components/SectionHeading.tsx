@@ -27,18 +27,18 @@ export function SectionHeading({
       className={`max-w-2xl ${alignment}`}
     >
       <div
-        className={`mb-3 inline-flex items-center gap-2 rounded-full border border-teal-400/20 bg-teal-400/[0.08] px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-teal-300 ${
+        className={`mb-3 inline-flex items-center gap-2 rounded-full border border-teal-600/20 bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-teal-700 ${
           align === "center" ? "mx-auto" : ""
         }`}
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+        <span className="h-1.5 w-1.5 rounded-full bg-teal-600" />
         {eyebrow}
       </div>
-      <h2 className="font-display text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+      <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-lg">
           {description}
         </p>
       )}

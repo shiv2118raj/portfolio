@@ -115,8 +115,8 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="relative w-full py-16 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={contactSectionData.eyebrow}
           title={contactSectionData.headline}
@@ -130,29 +130,29 @@ export function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="space-y-6 lg:col-span-5"
+            className="min-w-0 space-y-6 lg:col-span-5"
           >
-            <div className="glass-panel rounded-2xl p-5 sm:p-7">
-              <h3 className="font-display text-lg font-semibold text-slate-50">
+            <div className="glass-panel rounded-2xl p-4 sm:p-7">
+              <h3 className="font-display text-lg font-semibold text-slate-900">
                 Direct Contact Details
               </h3>
-              <p className="mt-1.5 text-sm text-slate-400">
+              <p className="mt-1.5 text-sm text-slate-600">
                 Reach out directly via email, phone, or developer profiles.
               </p>
 
-              <div className="mt-6 space-y-4">
+              <div className="mt-6 space-y-3.5">
                 <a
                   href={contactLinks.emailHref}
-                  className="flex items-center gap-3.5 rounded-xl border border-white/[0.08] bg-[#0a0e18]/85 p-3.5 transition-colors hover:border-teal-400/40"
+                  className="flex min-w-0 items-center gap-3.5 rounded-xl border border-slate-900/[0.08] bg-slate-50/90 p-3.5 transition-colors hover:border-teal-600/35 hover:bg-white"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-teal-400/25 bg-teal-400/10 text-teal-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-teal-600/20 bg-teal-50 text-teal-700">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                       Email
                     </p>
-                    <p className="truncate text-sm font-medium text-slate-100">
+                    <p className="truncate text-sm font-medium text-slate-900">
                       {portfolio.email}
                     </p>
                   </div>
@@ -160,30 +160,30 @@ export function Contact() {
 
                 <a
                   href={contactLinks.phoneHref}
-                  className="flex items-center gap-3.5 rounded-xl border border-white/[0.08] bg-[#0a0e18]/85 p-3.5 transition-colors hover:border-indigo-400/40"
+                  className="flex min-w-0 items-center gap-3.5 rounded-xl border border-slate-900/[0.08] bg-slate-50/90 p-3.5 transition-colors hover:border-indigo-600/35 hover:bg-white"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-indigo-400/25 bg-indigo-400/10 text-indigo-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-indigo-600/20 bg-indigo-50 text-indigo-600">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                       Phone
                     </p>
-                    <p className="text-sm font-medium text-slate-100">
+                    <p className="truncate text-sm font-medium text-slate-900">
                       {portfolio.phone}
                     </p>
                   </div>
                 </a>
 
-                <div className="flex items-center gap-3.5 rounded-xl border border-white/[0.08] bg-[#0a0e18]/85 p-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/[0.09] bg-white/[0.04] text-slate-300">
+                <div className="flex min-w-0 items-center gap-3.5 rounded-xl border border-slate-900/[0.08] bg-slate-50/90 p-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-900/[0.08] bg-white text-slate-600">
                     <MapPin className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                       Location
                     </p>
-                    <p className="text-sm font-medium text-slate-100">
+                    <p className="truncate text-sm font-medium text-slate-900">
                       {portfolio.location}
                     </p>
                   </div>
@@ -191,24 +191,24 @@ export function Contact() {
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/[0.07] pt-6">
+              <div className="mt-6 grid grid-cols-2 gap-2.5 border-t border-slate-900/[0.08] pt-6 sm:gap-3">
                 <MagneticButton className="w-full">
                   <a
                     href={contactLinks.emailHref}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-300 via-teal-400 to-emerald-300 px-4 py-3 text-xs font-semibold text-slate-950 shadow-[0_6px_20px_-6px_rgba(45,212,191,0.4)] transition-all hover:brightness-105 sm:text-sm"
+                    className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-indigo-600 px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:brightness-105 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm"
                   >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>Email Me</span>
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">Email Me</span>
                   </a>
                 </MagneticButton>
 
                 <MagneticButton className="w-full">
                   <a
                     href={contactLinks.phoneHref}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] px-4 py-3 text-xs font-semibold text-slate-100 transition-colors hover:border-indigo-400/45 hover:text-indigo-200 sm:text-sm"
+                    className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-900/[0.1] bg-white px-3 py-2.5 text-xs font-semibold text-slate-800 shadow-sm transition-colors hover:border-indigo-600/40 hover:text-indigo-700 sm:gap-2 sm:px-4 sm:py-3 sm:text-sm"
                   >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    <span>Call Me</span>
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">Call Me</span>
                   </a>
                 </MagneticButton>
 
@@ -216,9 +216,9 @@ export function Contact() {
                   href={contactLinks.githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0a0e18]/85 px-4 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-teal-400/40 hover:text-teal-300 sm:text-sm"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-slate-900/[0.08] bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-700 transition-colors hover:border-teal-600/40 hover:bg-white hover:text-teal-700 sm:px-4 sm:text-sm"
                 >
-                  <Github className="h-4 w-4" aria-hidden="true" />
+                  <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>GitHub</span>
                 </a>
 
@@ -226,9 +226,9 @@ export function Contact() {
                   href={contactLinks.linkedinHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0a0e18]/85 px-4 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-teal-400/40 hover:text-teal-300 sm:text-sm"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-slate-900/[0.08] bg-slate-50 px-3 py-2.5 text-xs font-medium text-slate-700 transition-colors hover:border-teal-600/40 hover:bg-white hover:text-teal-700 sm:px-4 sm:text-sm"
                 >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>LinkedIn</span>
                 </a>
               </div>
@@ -241,27 +241,27 @@ export function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="glass-panel rounded-2xl p-5 sm:p-8"
+              className="glass-panel rounded-2xl p-4 sm:p-8"
             >
               <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-lg font-semibold text-slate-50">
+                <h3 className="font-display text-lg font-semibold text-slate-900">
                   Send a Message
                 </h3>
-                <span className="rounded-full border border-teal-400/20 bg-teal-400/[0.08] px-3 py-1 font-mono text-[11px] text-teal-300">
+                <span className="rounded-full border border-teal-600/20 bg-teal-50 px-3 py-1 font-mono text-[11px] font-medium text-teal-800">
                   Open to Opportunities
                 </span>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-300"
+                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-600"
                   >
                     Name
                   </label>
@@ -273,14 +273,14 @@ export function Contact() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-base text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none sm:text-sm"
+                    className="w-full rounded-xl border border-slate-900/[0.12] bg-white px-4 py-3 text-base text-slate-900 placeholder-slate-400 transition-colors focus:border-teal-600 focus:outline-none sm:text-sm"
                   />
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-300"
+                    className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-600"
                   >
                     Email
                   </label>
@@ -292,7 +292,7 @@ export function Contact() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-base text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none sm:text-sm"
+                    className="w-full rounded-xl border border-slate-900/[0.12] bg-white px-4 py-3 text-base text-slate-900 placeholder-slate-400 transition-colors focus:border-teal-600 focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
@@ -300,7 +300,7 @@ export function Contact() {
               <div className="mt-4 sm:mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-300"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-600"
                 >
                   Message
                 </label>
@@ -312,7 +312,7 @@ export function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your project, role, or idea..."
-                  className="w-full resize-y rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-base text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none sm:text-sm"
+                  className="w-full resize-y rounded-xl border border-slate-900/[0.12] bg-white px-4 py-3 text-base text-slate-900 placeholder-slate-400 transition-colors focus:border-teal-600 focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -323,21 +323,21 @@ export function Contact() {
                   aria-live="polite"
                   className={`mt-5 rounded-xl border p-4 text-sm ${
                     status.type === "success"
-                      ? "border-emerald-400/35 bg-emerald-500/10 text-emerald-200"
+                      ? "border-emerald-600/25 bg-emerald-50 text-emerald-900"
                       : status.type === "unconfigured"
-                      ? "border-amber-400/35 bg-amber-500/10 text-amber-200"
-                      : "border-rose-400/35 bg-rose-500/10 text-rose-200"
+                      ? "border-amber-600/25 bg-amber-50 text-amber-900"
+                      : "border-rose-600/25 bg-rose-50 text-rose-900"
                   }`}
                 >
                   <div className="flex items-start gap-2.5">
                     {status.type === "success" ? (
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
                         aria-hidden="true"
                       />
                     ) : (
                       <AlertTriangle
-                        className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
                         aria-hidden="true"
                       />
                     )}
@@ -347,7 +347,7 @@ export function Contact() {
                         status.type === "error") && (
                         <a
                           href={mailtoDraftHref}
-                          className="inline-flex items-center gap-1.5 font-medium text-teal-300 underline underline-offset-4 hover:text-teal-200"
+                          className="inline-flex items-center gap-1.5 font-semibold text-teal-700 underline underline-offset-4 hover:text-teal-900"
                         >
                           <span>Open pre-filled draft in your email app</span>
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -358,15 +358,15 @@ export function Contact() {
                 </div>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-xs text-slate-500">
+              <div className="mt-6 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <p className="order-2 text-xs text-slate-500 sm:order-1">
                   Direct email &amp; phone channels available anytime.
                 </p>
 
                 <button
                   type="submit"
                   disabled={status.type === "submitting"}
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-300 via-teal-400 to-indigo-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_8px_24px_-6px_rgba(45,212,191,0.4)] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  className="order-1 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 via-teal-500 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(13,148,136,0.38)] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:order-2 sm:w-auto"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>

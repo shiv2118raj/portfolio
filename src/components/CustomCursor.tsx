@@ -73,14 +73,14 @@ export function CustomCursor() {
           width: isHoveringInteractive ? 42 : 26,
           height: isHoveringInteractive ? 42 : 26,
           borderColor: isHoveringInteractive
-            ? "rgba(45, 212, 191, 0.7)"
-            : "rgba(148, 163, 184, 0.35)",
+            ? "rgba(13, 148, 136, 0.7)"
+            : "rgba(100, 116, 139, 0.35)",
           backgroundColor: isHoveringInteractive
-            ? "rgba(45, 212, 191, 0.08)"
+            ? "rgba(13, 148, 136, 0.08)"
             : "transparent",
         }}
         transition={{ duration: 0.18, ease: "easeOut" }}
-        className="fixed rounded-full border shadow-[0_0_18px_rgba(45,212,191,0.14)]"
+        className="fixed rounded-full border shadow-[0_0_18px_rgba(13,148,136,0.14)]"
       />
       {/* Inner dot */}
       <motion.div
@@ -93,7 +93,7 @@ export function CustomCursor() {
         animate={{
           scale: isHoveringInteractive ? 0.55 : 1,
         }}
-        className="fixed h-1.5 w-1.5 rounded-full bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.85)]"
+        className="fixed h-1.5 w-1.5 rounded-full bg-teal-600 shadow-[0_0_8px_rgba(13,148,136,0.65)]"
       />
     </div>
   );

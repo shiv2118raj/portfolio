@@ -36,34 +36,34 @@ const accentStyles: Record<
   }
 > = {
   cyan: {
-    border: "hover:border-teal-400/35",
-    badge: "border-teal-400/20 bg-teal-400/10 text-teal-300",
-    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(45,212,191,0.28)]",
-    iconBg: "border-teal-400/25 bg-teal-400/10 text-teal-300",
+    border: "hover:border-teal-600/35",
+    badge: "border-teal-600/20 bg-teal-50 text-teal-700",
+    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(13,148,136,0.22)]",
+    iconBg: "border-teal-600/20 bg-teal-50 text-teal-700",
   },
   purple: {
-    border: "hover:border-indigo-400/35",
-    badge: "border-indigo-400/20 bg-indigo-400/10 text-indigo-300",
-    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(129,140,248,0.28)]",
-    iconBg: "border-indigo-400/25 bg-indigo-400/10 text-indigo-300",
+    border: "hover:border-indigo-600/35",
+    badge: "border-indigo-600/20 bg-indigo-50 text-indigo-700",
+    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(79,70,229,0.22)]",
+    iconBg: "border-indigo-600/20 bg-indigo-50 text-indigo-700",
   },
   indigo: {
-    border: "hover:border-sky-400/35",
-    badge: "border-sky-400/20 bg-sky-400/10 text-sky-300",
-    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(56,189,248,0.26)]",
-    iconBg: "border-sky-400/25 bg-sky-400/10 text-sky-300",
+    border: "hover:border-sky-600/35",
+    badge: "border-sky-600/20 bg-sky-50 text-sky-700",
+    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(2,132,199,0.2)]",
+    iconBg: "border-sky-600/20 bg-sky-50 text-sky-700",
   },
   emerald: {
-    border: "hover:border-emerald-400/35",
-    badge: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
-    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(52,211,153,0.26)]",
-    iconBg: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
+    border: "hover:border-emerald-600/35",
+    badge: "border-emerald-600/20 bg-emerald-50 text-emerald-700",
+    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(5,150,105,0.2)]",
+    iconBg: "border-emerald-600/20 bg-emerald-50 text-emerald-700",
   },
   sky: {
-    border: "hover:border-amber-300/35",
-    badge: "border-amber-300/20 bg-amber-300/10 text-amber-200",
-    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(252,211,77,0.2)]",
-    iconBg: "border-amber-300/25 bg-amber-300/10 text-amber-200",
+    border: "hover:border-amber-600/35",
+    badge: "border-amber-600/20 bg-amber-50 text-amber-800",
+    glow: "group-hover:shadow-[0_14px_36px_-18px_rgba(217,119,6,0.18)]",
+    iconBg: "border-amber-600/20 bg-amber-50 text-amber-700",
   },
 };
 
@@ -78,28 +78,30 @@ export function Skills() {
       : skillCategories.filter((cat) => cat.id === selectedCategory);
 
   return (
-    <section id="skills" className="relative py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="skills" className="relative w-full py-16 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
-          <SectionHeading
-            eyebrow="Technical Stack"
-            title="Tools, Languages & Foundations"
-            description="A structured engineering toolkit spanning systems programming, full-stack web architecture, databases, cloud infrastructure, and modern AI workflows."
-          />
+          <div className="min-w-0">
+            <SectionHeading
+              eyebrow="Technical Stack"
+              title="Tools, Languages & Foundations"
+              description="A structured engineering toolkit spanning systems programming, full-stack web architecture, databases, cloud infrastructure, and modern AI workflows."
+            />
+          </div>
 
           {/* Interactive Category Filter */}
           <div
             role="group"
             aria-label="Filter skills by category"
-            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-end md:overflow-visible md:pb-0"
+            className="no-scrollbar flex w-full min-w-0 max-w-full gap-2 overflow-x-auto pb-1 md:w-auto md:flex-wrap md:justify-end md:overflow-visible md:pb-0"
           >
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
               className={`min-h-[38px] shrink-0 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
                 selectedCategory === "all"
-                  ? "border-teal-400/45 bg-teal-400/12 text-teal-200 shadow-[0_0_16px_rgba(45,212,191,0.16)]"
-                  : "border-white/[0.08] bg-[#0f131c]/70 text-slate-400 hover:border-white/[0.16] hover:text-slate-200"
+                  ? "border-teal-600/35 bg-teal-50 font-semibold text-teal-800 shadow-sm"
+                  : "border-slate-900/[0.08] bg-white/85 text-slate-600 hover:border-slate-900/[0.16] hover:text-slate-900"
               }`}
             >
               All Areas
@@ -111,8 +113,8 @@ export function Skills() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`min-h-[38px] shrink-0 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
                   selectedCategory === cat.id
-                    ? "border-teal-400/45 bg-teal-400/12 text-teal-200 shadow-[0_0_16px_rgba(45,212,191,0.16)]"
-                    : "border-white/[0.08] bg-[#0f131c]/70 text-slate-400 hover:border-white/[0.16] hover:text-slate-200"
+                    ? "border-teal-600/35 bg-teal-50 font-semibold text-teal-800 shadow-sm"
+                    : "border-slate-900/[0.08] bg-white/85 text-slate-600 hover:border-slate-900/[0.16] hover:text-slate-900"
                 }`}
               >
                 {cat.title}
@@ -143,25 +145,25 @@ export function Skills() {
                 variants={fadeInUp}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25 }}
-                className={`group glass-panel rounded-2xl p-4 transition-all duration-300 sm:p-6 ${styles.border} ${styles.glow} ${spanFull}`}
+                className={`group glass-panel min-w-0 rounded-2xl p-4 transition-all duration-300 sm:p-6 ${styles.border} ${styles.glow} ${spanFull}`}
               >
                 <div className="mb-4 flex items-start justify-between gap-3 sm:mb-5 sm:gap-4">
-                  <div className="flex items-center gap-3 sm:gap-3.5">
+                  <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border sm:h-11 sm:w-11 ${styles.iconBg}`}
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <div>
-                      <h3 className="font-display text-base font-semibold text-slate-50 sm:text-lg">
+                    <div className="min-w-0">
+                      <h3 className="font-display truncate text-base font-semibold text-slate-900 sm:text-lg">
                         {category.title}
                       </h3>
-                      <p className="text-xs text-slate-400">
+                      <p className="truncate text-xs text-slate-500">
                         {category.subtitle}
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full border border-white/[0.08] bg-[#090d16]/85 px-2.5 py-1 font-mono text-[11px] text-slate-400">
+                  <span className="shrink-0 rounded-full border border-slate-900/[0.08] bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-600">
                     {category.items.length} skills
                   </span>
                 </div>
@@ -172,17 +174,17 @@ export function Skills() {
                       key={skill.name}
                       whileHover={{ scale: 1.03, y: -2 }}
                       transition={{ duration: 0.16 }}
-                      className="flex items-center gap-1.5 rounded-xl border border-white/[0.07] bg-[#0a0e18]/85 px-2.5 py-1.5 transition-colors hover:border-white/[0.18] sm:gap-2 sm:px-3 sm:py-2"
+                      className="flex max-w-full items-center gap-1.5 rounded-xl border border-slate-900/[0.08] bg-slate-50/90 px-2.5 py-1.5 transition-colors hover:border-teal-600/30 hover:bg-white sm:gap-2 sm:px-3 sm:py-2"
                     >
                       <Sparkles
-                        className="h-3 w-3 shrink-0 text-slate-500 transition-colors group-hover:text-teal-400"
+                        className="h-3 w-3 shrink-0 text-slate-400 transition-colors group-hover:text-teal-600"
                         aria-hidden="true"
                       />
-                      <span className="text-xs font-medium text-slate-100 sm:text-sm">
+                      <span className="text-xs font-medium text-slate-800 sm:text-sm">
                         {skill.name}
                       </span>
                       <span
-                        className={`rounded-md border px-1.5 py-0.5 font-mono text-[10px] ${styles.badge}`}
+                        className={`shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-medium ${styles.badge}`}
                       >
                         {skill.tag}
                       </span>

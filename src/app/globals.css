@@ -3,35 +3,31 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #07090f;
-  --bg-surface: #0f131c;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --accent-teal: #2dd4bf;
-  --accent-indigo: #818cf8;
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --accent-teal: #0d9488;
+  --accent-indigo: #4f46e5;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
-  background-color: #07090f;
+  color-scheme: light;
+  background-color: #f8fafc;
   overflow-x: clip;
-  /* Prevent iOS elastic overscroll from showing white background */
   -webkit-overflow-scrolling: touch;
 }
 
 body {
-  background-color: #07090f;
-  color: #e2e8f0;
+  background-color: #f8fafc;
+  color: #1e293b;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Ensure body always fills the full viewport height */
   min-height: 100dvh;
-  /* Prevent any stray horizontal scroll */
   max-width: 100%;
 }
 
-/* Ensure every section is properly box-sized */
 *,
 *::before,
 *::after {
@@ -47,23 +43,23 @@ body {
   scrollbar-width: none;
 }
 
-/* Subtle architectural grid texture */
+/* Subtle architectural grid texture for light canvas */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-/* Refined obsidian glassmorphism surfaces */
+/* Refined frosted pearl glassmorphism surfaces */
 .glass-panel {
-  background: rgba(15, 19, 28, 0.68);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-    0 12px 32px -16px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 12px 32px -14px rgba(15, 23, 42, 0.09);
 }
 
 .glass-panel-hover {
@@ -75,24 +71,24 @@ body {
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(45, 212, 191, 0.32);
-  background: rgba(17, 22, 33, 0.78);
+  border-color: rgba(13, 148, 136, 0.32);
+  background: rgba(255, 255, 255, 0.96);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 18px 42px -18px rgba(45, 212, 191, 0.18),
-    0 0 0 1px rgba(45, 212, 191, 0.08);
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 20px 42px -16px rgba(13, 148, 136, 0.16),
+    0 0 0 1px rgba(13, 148, 136, 0.08);
 }
 
 /* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid #2dd4bf;
+  outline: 2px solid #0d9488;
   outline-offset: 3px;
 }
 
 /* Custom selection & scrollbar */
 ::selection {
-  background: rgba(45, 212, 191, 0.24);
-  color: #f8fafc;
+  background: rgba(13, 148, 136, 0.18);
+  color: #0f172a;
 }
 
 ::-webkit-scrollbar {
@@ -100,19 +96,18 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #07090f;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(100, 116, 139, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 212, 191, 0.45);
+  background: rgba(13, 148, 136, 0.6);
 }
 
-/* Images & media: never overflow their containers */
 img,
 video,
 iframe,

@@ -33,8 +33,8 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#07090f",
-  colorScheme: "dark",
+  themeColor: "#f8fafc",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -100,9 +100,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${syne.variable} ${geistMono.variable} dark`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${syne.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-screen bg-[#07090f] font-sans text-slate-200 antialiased selection:bg-teal-400/25 selection:text-white">
+      <body className="min-h-screen bg-[#f8fafc] font-sans text-slate-800 antialiased selection:bg-teal-500/20 selection:text-slate-950">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -110,7 +110,7 @@ export default function RootLayout({
         <MotionProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-teal-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-teal-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
           >
             Skip to main content
           </a>

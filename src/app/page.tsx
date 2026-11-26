@@ -11,9 +11,9 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen w-full flex-col overflow-x-clip">
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="w-full flex-1 overflow-x-clip">
         <Hero />
         <About />
         <Skills />
