@@ -71,7 +71,7 @@ export function Hero() {
     <section
       id="home"
       aria-label="Hero introduction"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-14 pt-24 sm:pb-24 sm:pt-32"
+      className="relative flex min-h-[100svh] w-full items-center overflow-hidden pb-16 pt-24 sm:pb-24 sm:pt-32"
     >
       {/* Subtle ambient top-right hero spotlight */}
       <motion.div
@@ -100,7 +100,7 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-400" />
               </span>
-              <span className="truncate sm:whitespace-normal">{heroData.badge}</span>
+              <span className="line-clamp-1 max-w-[160px] sm:max-w-none sm:whitespace-normal">{heroData.badge}</span>
             </span>
 
             <a
@@ -108,10 +108,10 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit ${portfolio.company.name}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-400/[0.1] px-3 py-1.5 text-[11px] font-semibold text-indigo-200 transition-all hover:border-teal-400/50 hover:bg-teal-400/15 hover:text-teal-200 sm:px-3.5 sm:text-xs"
+              className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-400/[0.1] px-3 py-1.5 text-[11px] font-semibold text-indigo-200 transition-all hover:border-teal-400/50 hover:bg-teal-400/15 hover:text-teal-200 sm:px-3.5 sm:text-xs"
             >
               <Globe className="h-3.5 w-3.5 shrink-0 text-teal-300" aria-hidden="true" />
-              <span>
+              <span className="truncate">
                 {portfolio.company.role} · {portfolio.company.name}
               </span>
               <ArrowUpRight className="h-3 w-3 shrink-0 opacity-80" aria-hidden="true" />
@@ -119,7 +119,7 @@ export function Hero() {
 
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11px] text-slate-400 sm:text-xs">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-indigo-400" aria-hidden="true" />
-              {portfolio.location}
+              <span className="truncate">{portfolio.location}</span>
             </span>
           </motion.div>
 
@@ -130,7 +130,7 @@ export function Hero() {
             transition={{ duration: 0.55, delay: 0.08, ease: EASE_PREMIUM }}
             className="mb-4 sm:mb-5"
           >
-            <h1 className="font-brand text-[2.65rem] font-extrabold uppercase leading-[0.96] tracking-[0.03em] min-[380px]:text-5xl sm:text-7xl sm:tracking-[0.04em] lg:text-[5.5rem]">
+            <h1 className="font-brand text-[2.4rem] font-extrabold uppercase leading-[0.94] tracking-[0.02em] min-[360px]:text-[2.75rem] min-[400px]:text-5xl sm:text-7xl sm:tracking-[0.04em] lg:text-[5.5rem]">
               <span className="bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
                 SHIV
               </span>{" "}
@@ -139,10 +139,10 @@ export function Hero() {
               </span>
             </h1>
 
-            <div className="mt-3.5 flex flex-col items-start gap-2 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
+            <div className="mt-3 flex flex-col items-start gap-2 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
               <span
                 aria-hidden="true"
-                className="h-[2px] w-10 rounded-full bg-gradient-to-r from-teal-400 to-indigo-400 sm:w-12"
+                className="h-[2px] w-10 shrink-0 rounded-full bg-gradient-to-r from-teal-400 to-indigo-400 sm:w-12"
               />
               <p className="text-xs font-medium leading-relaxed tracking-wide text-slate-300 sm:text-base">
                 {heroData.rolesLine}
@@ -202,7 +202,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.4, ease: EASE_PREMIUM }}
-            className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
+            className="mt-7 grid w-full grid-cols-2 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
           >
             <MagneticButton className="w-full sm:w-auto">
               <button
@@ -239,7 +239,7 @@ export function Hero() {
             <p className="mb-2.5 text-[11px] font-medium uppercase tracking-widest text-slate-500 sm:hidden">
               Connect
             </p>
-            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <span className="mr-1 hidden text-xs font-medium uppercase tracking-widest text-slate-500 sm:inline">
                 Connect
               </span>
@@ -249,10 +249,10 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${portfolio.company.role} of ${portfolio.company.name}`}
-                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-indigo-400/25 bg-indigo-400/[0.08] px-3 py-2 text-xs font-medium text-indigo-200 transition-all hover:-translate-y-0.5 hover:border-teal-400/45 hover:text-teal-200 sm:justify-start sm:px-3.5"
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 overflow-hidden rounded-xl border border-indigo-400/25 bg-indigo-400/[0.08] px-3 py-2 text-xs font-medium text-indigo-200 transition-all hover:-translate-y-0.5 hover:border-teal-400/45 hover:text-teal-200 sm:justify-start sm:px-3.5"
               >
                 <Globe className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
-                <span>{portfolio.company.name}</span>
+                <span className="truncate">{portfolio.company.name}</span>
               </a>
 
               <a
@@ -292,7 +292,7 @@ export function Hero() {
                 className="col-span-2 inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-indigo-400/40 hover:text-indigo-300 sm:col-span-1 sm:justify-start sm:px-3.5"
               >
                 <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{portfolio.phone}</span>
+                <span className="truncate">{portfolio.phone}</span>
               </a>
             </div>
           </motion.div>

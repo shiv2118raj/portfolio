@@ -64,8 +64,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 20 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-panel relative z-10 max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-white/[0.1] bg-[#0b0f18] p-4 shadow-2xl sm:max-h-[90vh] sm:rounded-2xl sm:p-8"
+            className="glass-panel relative z-10 max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-white/[0.1] bg-[#0b0f18] shadow-2xl sm:max-h-[90vh] sm:rounded-2xl"
           >
+            {/* Mobile drag pill indicator */}
+            <div className="sticky top-0 z-10 flex justify-center bg-[#0b0f18] pb-1 pt-3 sm:hidden" aria-hidden="true">
+              <div className="h-1.5 w-10 rounded-full bg-white/20" />
+            </div>
+
+            <div className="p-4 sm:p-8">
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
               <div>
@@ -216,6 +222,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               >
                 Close
               </button>
+            </div>
             </div>
           </motion.div>
         </div>

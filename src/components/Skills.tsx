@@ -80,7 +80,7 @@ export function Skills() {
   return (
     <section id="skills" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <SectionHeading
             eyebrow="Technical Stack"
             title="Tools, Languages & Foundations"
@@ -91,7 +91,7 @@ export function Skills() {
           <div
             role="group"
             aria-label="Filter skills by category"
-            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-end md:overflow-visible md:pb-0"
           >
             <button
               type="button"

@@ -83,16 +83,16 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       </div>
 
       {/* Card Actions */}
-      <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-white/[0.07] pt-4 sm:mt-6">
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/[0.07] pt-4 sm:mt-6">
         <button
           type="button"
           onClick={() => onSelect(project)}
-          className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-400/15 to-indigo-400/15 px-3.5 py-2.5 text-xs font-semibold text-teal-200 ring-1 ring-teal-400/30 transition-all hover:from-teal-400/25 hover:to-indigo-400/25 hover:ring-teal-400/55"
+          className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-400/15 to-indigo-400/15 px-3 py-2.5 text-xs font-semibold text-teal-200 ring-1 ring-teal-400/30 transition-all hover:from-teal-400/25 hover:to-indigo-400/25 hover:ring-teal-400/55"
         >
-          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+          <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>View Details</span>
           <ArrowUpRight
-            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
         </button>
@@ -107,9 +107,9 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
               ? `View ${project.title} repository on GitHub`
               : "GitHub repository"
           }
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-teal-400/45 hover:bg-teal-400/10 hover:text-teal-200"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.04] px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-teal-400/45 hover:bg-teal-400/10 hover:text-teal-200"
         >
-          <Github className="h-3.5 w-3.5" aria-hidden="true" />
+          <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>GitHub</span>
         </a>
 
@@ -121,7 +121,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             title={`Open ${project.title} Live Demo`}
             className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/[0.09] bg-white/[0.04] px-3 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-indigo-400/45 hover:bg-indigo-400/10 hover:text-indigo-200"
           >
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Live Demo</span>
           </a>
         )}

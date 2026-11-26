@@ -15,6 +15,8 @@ html {
   color-scheme: dark;
   background-color: #07090f;
   overflow-x: clip;
+  /* Prevent iOS elastic overscroll from showing white background */
+  -webkit-overflow-scrolling: touch;
 }
 
 body {
@@ -23,6 +25,17 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Ensure body always fills the full viewport height */
+  min-height: 100dvh;
+  /* Prevent any stray horizontal scroll */
+  max-width: 100%;
+}
+
+/* Ensure every section is properly box-sized */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 /* Hide scrollbars cleanly on mobile horizontal chip strips */
@@ -99,6 +112,14 @@ body {
   background: rgba(45, 212, 191, 0.45);
 }
 
+/* Images & media: never overflow their containers */
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -111,5 +132,12 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Disable hover-transform animations on touch devices (no lag) */
+@media (hover: none) {
+  .glass-panel-hover:hover {
+    transform: none !important;
   }
 }

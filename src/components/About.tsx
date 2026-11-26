@@ -22,7 +22,7 @@ export function About() {
   return (
     <section id="about" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: About Narrative */}
           <div className="lg:col-span-6">
             <SectionHeading
@@ -138,7 +138,7 @@ export function About() {
                 </div>
 
                 {/* Editor Body */}
-                <div className="min-h-[240px] bg-[#0b0f18]/90 p-4 font-mono text-[11.5px] leading-relaxed sm:min-h-[280px] sm:p-6 sm:text-[13px]">
+                <div className="min-h-[240px] overflow-hidden bg-[#0b0f18]/90 p-4 font-mono text-[11.5px] leading-relaxed sm:min-h-[280px] sm:p-6 sm:text-[13px]">
                   {activeTab === "profile.ts" && (
                     <pre className="overflow-x-auto text-slate-300">
                       <code>

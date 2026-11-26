@@ -87,9 +87,9 @@ export function Navbar() {
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "home")}
-          className="group flex items-center gap-2.5 rounded-lg py-1 pr-2 text-left transition-colors"
+          className="group flex min-w-0 items-center gap-2 rounded-lg py-1 pr-2 text-left transition-colors"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-400/25 bg-teal-400/10 text-teal-300 transition-all group-hover:border-teal-400/50 group-hover:bg-teal-400/15">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-teal-400/25 bg-teal-400/10 text-teal-300 transition-all group-hover:border-teal-400/50 group-hover:bg-teal-400/15">
             <Terminal className="h-4 w-4" aria-hidden="true" />
           </span>
           <span className="font-brand text-base font-extrabold tracking-[0.14em] text-white sm:text-lg">
