@@ -115,7 +115,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-24">
+    <section id="contact" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={contactSectionData.eyebrow}
@@ -123,7 +123,7 @@ export function Contact() {
           description={contactSectionData.supportingText}
         />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
+        <div className="mt-10 grid gap-6 sm:mt-12 sm:gap-8 lg:grid-cols-12">
           {/* Left Column: Direct Channels & Action Buttons */}
           <motion.div
             variants={fadeInUp}
@@ -132,7 +132,7 @@ export function Contact() {
             viewport={viewportOnce}
             className="space-y-6 lg:col-span-5"
           >
-            <div className="glass-panel rounded-2xl p-6 sm:p-7">
+            <div className="glass-panel rounded-2xl p-5 sm:p-7">
               <h3 className="font-display text-lg font-semibold text-slate-50">
                 Direct Contact Details
               </h3>
@@ -246,9 +246,9 @@ export function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="glass-panel rounded-2xl p-6 sm:p-8"
+              className="glass-panel rounded-2xl p-5 sm:p-8"
             >
-              <div className="mb-6 flex items-center justify-between gap-2">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold text-slate-50">
                   Send a Message
                 </h3>
@@ -257,7 +257,7 @@ export function Contact() {
                 </span>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -273,7 +273,7 @@ export function Contact() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none"
+                    className="w-full rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-base text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -292,12 +292,12 @@ export function Contact() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none"
+                    className="w-full rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-base text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-4 sm:mt-5">
                 <label
                   htmlFor="contact-message"
                   className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-300"
@@ -312,7 +312,7 @@ export function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your project, role, or idea..."
-                  className="w-full resize-y rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none"
+                  className="w-full resize-y rounded-xl border border-white/[0.09] bg-[#0a0e18]/90 px-4 py-3 text-base text-white placeholder-slate-500 transition-colors focus:border-teal-400/60 focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -366,7 +366,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status.type === "submitting"}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-300 via-teal-400 to-indigo-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_8px_24px_-6px_rgba(45,212,191,0.4)] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-300 via-teal-400 to-indigo-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_8px_24px_-6px_rgba(45,212,191,0.4)] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>

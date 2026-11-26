@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 
 export function Certifications() {
   return (
-    <section id="certifications" className="relative py-20 sm:py-24">
+    <section id="certifications" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Credentials"
@@ -21,7 +21,7 @@ export function Certifications() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
         >
           {certificationsData.map((cert) => (
             <motion.div
@@ -29,7 +29,7 @@ export function Certifications() {
               variants={fadeInUp}
               whileHover={{ y: -5 }}
               transition={{ duration: 0.25 }}
-              className="group glass-panel glass-panel-hover relative flex flex-col justify-between overflow-hidden rounded-2xl p-6"
+              className="group glass-panel glass-panel-hover relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6"
             >
               <div
                 aria-hidden="true"

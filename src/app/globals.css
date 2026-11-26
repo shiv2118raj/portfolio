@@ -14,14 +14,24 @@ html {
   scroll-behavior: smooth;
   color-scheme: dark;
   background-color: #07090f;
+  overflow-x: clip;
 }
 
 body {
   background-color: #07090f;
   color: #e2e8f0;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbars cleanly on mobile horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Subtle architectural grid texture */

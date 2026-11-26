@@ -71,7 +71,7 @@ export function Hero() {
     <section
       id="home"
       aria-label="Hero introduction"
-      className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-14 pt-24 sm:pb-24 sm:pt-32"
     >
       {/* Subtle ambient top-right hero spotlight */}
       <motion.div
@@ -93,14 +93,14 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE_PREMIUM }}
-            className="mb-7 flex flex-wrap items-center gap-3"
+            className="mb-6 flex flex-wrap items-center gap-2 sm:mb-7 sm:gap-3"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/25 bg-teal-400/[0.08] px-3.5 py-1.5 text-xs font-medium text-teal-300 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-teal-400/25 bg-teal-400/[0.08] px-3 py-1.5 text-[11px] font-medium leading-snug text-teal-300 backdrop-blur-sm sm:px-3.5 sm:text-xs">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-400" />
               </span>
-              {heroData.badge}
+              <span className="truncate sm:whitespace-normal">{heroData.badge}</span>
             </span>
 
             <a
@@ -108,17 +108,17 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Visit ${portfolio.company.name}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-400/[0.1] px-3.5 py-1.5 text-xs font-semibold text-indigo-200 transition-all hover:border-teal-400/50 hover:bg-teal-400/15 hover:text-teal-200"
+              className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/30 bg-indigo-400/[0.1] px-3 py-1.5 text-[11px] font-semibold text-indigo-200 transition-all hover:border-teal-400/50 hover:bg-teal-400/15 hover:text-teal-200 sm:px-3.5 sm:text-xs"
             >
-              <Globe className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
+              <Globe className="h-3.5 w-3.5 shrink-0 text-teal-300" aria-hidden="true" />
               <span>
                 {portfolio.company.role} · {portfolio.company.name}
               </span>
-              <ArrowUpRight className="h-3 w-3 opacity-80" aria-hidden="true" />
+              <ArrowUpRight className="h-3 w-3 shrink-0 opacity-80" aria-hidden="true" />
             </a>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs text-slate-400">
-              <MapPin className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11px] text-slate-400 sm:text-xs">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-indigo-400" aria-hidden="true" />
               {portfolio.location}
             </span>
           </motion.div>
@@ -128,9 +128,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: EASE_PREMIUM }}
-            className="mb-5"
+            className="mb-4 sm:mb-5"
           >
-            <h1 className="font-brand text-5xl font-extrabold uppercase leading-[0.95] tracking-[0.04em] sm:text-7xl lg:text-[5.5rem]">
+            <h1 className="font-brand text-[2.65rem] font-extrabold uppercase leading-[0.96] tracking-[0.03em] min-[380px]:text-5xl sm:text-7xl sm:tracking-[0.04em] lg:text-[5.5rem]">
               <span className="bg-gradient-to-b from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
                 SHIV
               </span>{" "}
@@ -139,12 +139,12 @@ export function Hero() {
               </span>
             </h1>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div className="mt-3.5 flex flex-col items-start gap-2 sm:mt-4 sm:flex-row sm:items-center sm:gap-3">
               <span
                 aria-hidden="true"
-                className="h-[2px] w-12 rounded-full bg-gradient-to-r from-teal-400 to-indigo-400"
+                className="h-[2px] w-10 rounded-full bg-gradient-to-r from-teal-400 to-indigo-400 sm:w-12"
               />
-              <p className="text-sm font-medium tracking-wide text-slate-300 sm:text-base">
+              <p className="text-xs font-medium leading-relaxed tracking-wide text-slate-300 sm:text-base">
                 {heroData.rolesLine}
               </p>
             </div>
@@ -155,7 +155,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.16, ease: EASE_PREMIUM }}
-            className="font-display max-w-3xl text-xl font-semibold tracking-tight text-slate-200 sm:text-2xl lg:text-[1.85rem] lg:leading-[1.3]"
+            className="font-display max-w-3xl text-lg font-semibold tracking-tight text-slate-200 sm:text-2xl lg:text-[1.85rem] lg:leading-[1.3]"
           >
             Building{" "}
             <span className="bg-gradient-to-r from-teal-200 via-white to-indigo-200 bg-clip-text text-transparent">
@@ -169,20 +169,20 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.24, ease: EASE_PREMIUM }}
-            className="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-sm sm:text-base"
+            className="mt-5 flex flex-wrap items-center gap-2 font-mono text-xs sm:mt-6 sm:gap-2.5 sm:text-base"
           >
             <span className="inline-flex items-center gap-1.5 text-slate-400">
-              <Sparkles className="h-4 w-4 text-indigo-400" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 text-indigo-400 sm:h-4 sm:w-4" aria-hidden="true" />
               Currently focused as:
             </span>
             <span
               aria-live="polite"
-              className="inline-flex min-w-[185px] items-center rounded-lg border border-white/[0.09] bg-[#0f131c]/90 px-3 py-1 text-teal-300"
+              className="inline-flex min-w-[160px] max-w-full items-center rounded-lg border border-white/[0.09] bg-[#0f131c]/90 px-2.5 py-1 text-teal-300 sm:min-w-[185px] sm:px-3"
             >
-              <span>{displayedText}</span>
+              <span className="truncate">{displayedText}</span>
               <span
                 aria-hidden="true"
-                className="ml-1 inline-block h-4 w-[2px] animate-pulse bg-teal-400"
+                className="ml-1 inline-block h-3.5 w-[2px] shrink-0 animate-pulse bg-teal-400 sm:h-4"
               />
             </span>
           </motion.div>
@@ -192,7 +192,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.32, ease: EASE_PREMIUM }}
-            className="mt-6 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg"
+            className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-400 sm:mt-6 sm:text-lg"
           >
             {heroData.supportingText}
           </motion.p>
@@ -202,13 +202,13 @@ export function Hero() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.4, ease: EASE_PREMIUM }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
           >
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => scrollToSection("projects")}
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-300 via-teal-400 to-emerald-300 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_8px_28px_-6px_rgba(45,212,191,0.45)] transition-all hover:brightness-105 focus-visible:outline-teal-300"
+                className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-300 via-teal-400 to-emerald-300 px-4 py-3 text-xs font-semibold text-slate-950 shadow-[0_8px_28px_-6px_rgba(45,212,191,0.45)] transition-all hover:brightness-105 focus-visible:outline-teal-300 sm:w-auto sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <span>{heroData.ctaPrimary}</span>
                 <ArrowDownRight
@@ -218,11 +218,11 @@ export function Hero() {
               </button>
             </MagneticButton>
 
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => scrollToSection("contact")}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all hover:border-teal-400/45 hover:bg-white/[0.07] hover:text-teal-200"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-3 text-xs font-semibold text-slate-100 backdrop-blur-md transition-all hover:border-teal-400/45 hover:bg-white/[0.07] hover:text-teal-200 sm:w-auto sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <span>{heroData.ctaSecondary}</span>
               </button>
@@ -234,62 +234,67 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.48, ease: EASE_PREMIUM }}
-            className="mt-10 flex flex-wrap items-center gap-3"
+            className="mt-8 sm:mt-10"
           >
-            <span className="mr-1 text-xs font-medium uppercase tracking-widest text-slate-500">
+            <p className="mb-2.5 text-[11px] font-medium uppercase tracking-widest text-slate-500 sm:hidden">
               Connect
-            </span>
+            </p>
+            <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <span className="mr-1 hidden text-xs font-medium uppercase tracking-widest text-slate-500 sm:inline">
+                Connect
+              </span>
 
-            <a
-              href={contactLinks.companyHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${portfolio.company.role} of ${portfolio.company.name}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-indigo-400/25 bg-indigo-400/[0.08] px-3.5 py-2 text-xs font-medium text-indigo-200 transition-all hover:-translate-y-0.5 hover:border-teal-400/45 hover:text-teal-200"
-            >
-              <Globe className="h-4 w-4 text-teal-300" aria-hidden="true" />
-              <span>{portfolio.company.name}</span>
-            </a>
+              <a
+                href={contactLinks.companyHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${portfolio.company.role} of ${portfolio.company.name}`}
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-indigo-400/25 bg-indigo-400/[0.08] px-3 py-2 text-xs font-medium text-indigo-200 transition-all hover:-translate-y-0.5 hover:border-teal-400/45 hover:text-teal-200 sm:justify-start sm:px-3.5"
+              >
+                <Globe className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
+                <span>{portfolio.company.name}</span>
+              </a>
 
-            <a
-              href={contactLinks.githubHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile of Shiv Raj"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-teal-400/40 hover:text-teal-300"
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              <span>GitHub</span>
-            </a>
+              <a
+                href={contactLinks.githubHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile of Shiv Raj"
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-teal-400/40 hover:text-teal-300 sm:justify-start sm:px-3.5"
+              >
+                <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
 
-            <a
-              href={contactLinks.linkedinHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile of Shiv Raj"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-teal-400/40 hover:text-teal-300"
-            >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
+              <a
+                href={contactLinks.linkedinHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile of Shiv Raj"
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-teal-400/40 hover:text-teal-300 sm:justify-start sm:px-3.5"
+              >
+                <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
 
-            <a
-              href={contactLinks.emailHref}
-              aria-label={`Email ${portfolio.name}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-indigo-400/40 hover:text-indigo-300"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>Email</span>
-            </a>
+              <a
+                href={contactLinks.emailHref}
+                aria-label={`Email ${portfolio.name}`}
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-indigo-400/40 hover:text-indigo-300 sm:justify-start sm:px-3.5"
+              >
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Email</span>
+              </a>
 
-            <a
-              href={contactLinks.phoneHref}
-              aria-label={`Call ${portfolio.name}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3.5 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-indigo-400/40 hover:text-indigo-300"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>{portfolio.phone}</span>
-            </a>
+              <a
+                href={contactLinks.phoneHref}
+                aria-label={`Call ${portfolio.name}`}
+                className="col-span-2 inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#0f131c]/75 px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:-translate-y-0.5 hover:border-indigo-400/40 hover:text-indigo-300 sm:col-span-1 sm:justify-start sm:px-3.5"
+              >
+                <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{portfolio.phone}</span>
+              </a>
+            </div>
           </motion.div>
         </div>
       </div>

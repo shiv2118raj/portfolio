@@ -20,9 +20,9 @@ export function About() {
   const [activeTab, setActiveTab] = useState<EditorTab>("profile.ts");
 
   return (
-    <section id="about" className="relative py-20 sm:py-24">
+    <section id="about" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: About Narrative */}
           <div className="lg:col-span-6">
             <SectionHeading
@@ -111,7 +111,7 @@ export function About() {
                 <div
                   role="tablist"
                   aria-label="Developer workspace views"
-                  className="flex border-b border-white/[0.08] bg-[#080b11]/75 px-2 pt-2"
+                  className="no-scrollbar flex overflow-x-auto border-b border-white/[0.08] bg-[#080b11]/75 px-2 pt-2"
                 >
                   {(["profile.ts", "focus.json", "runtime.log"] as const).map(
                     (tab) => {
@@ -123,7 +123,7 @@ export function About() {
                           role="tab"
                           aria-selected={selected}
                           onClick={() => setActiveTab(tab)}
-                          className={`relative flex items-center gap-1.5 rounded-t-lg px-3 py-2 font-mono text-xs transition-colors ${
+                          className={`relative flex shrink-0 items-center gap-1.5 rounded-t-lg px-2.5 py-2 font-mono text-[11px] transition-colors sm:px-3 sm:text-xs ${
                             selected
                               ? "border-x border-t border-white/[0.08] bg-[#0e121c] text-teal-300"
                               : "text-slate-400 hover:text-slate-200"
@@ -138,7 +138,7 @@ export function About() {
                 </div>
 
                 {/* Editor Body */}
-                <div className="min-h-[280px] bg-[#0b0f18]/90 p-5 font-mono text-xs leading-relaxed sm:p-6 sm:text-[13px]">
+                <div className="min-h-[240px] bg-[#0b0f18]/90 p-4 font-mono text-[11.5px] leading-relaxed sm:min-h-[280px] sm:p-6 sm:text-[13px]">
                   {activeTab === "profile.ts" && (
                     <pre className="overflow-x-auto text-slate-300">
                       <code>

@@ -24,7 +24,7 @@ const iconMap: Record<InterestItem["iconName"], typeof Trophy> = {
 
 export function Interests() {
   return (
-    <section id="interests" className="relative py-20 sm:py-24">
+    <section id="interests" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Beyond The Terminal"
@@ -37,7 +37,7 @@ export function Interests() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-10 grid gap-3.5 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
         >
           {interestsData.map((interest) => {
             const Icon = iconMap[interest.iconName];
@@ -47,7 +47,7 @@ export function Interests() {
                 variants={fadeInUp}
                 whileHover={{ y: -4, scale: 1.01 }}
                 transition={{ duration: 0.22 }}
-                className="group glass-panel glass-panel-hover flex items-start gap-4 rounded-2xl p-5"
+                className="group glass-panel glass-panel-hover flex items-start gap-3.5 rounded-2xl p-4 sm:gap-4 sm:p-5"
               >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-indigo-400/25 bg-indigo-400/10 text-indigo-300 transition-colors group-hover:border-teal-400/35 group-hover:bg-teal-400/12 group-hover:text-teal-300">
                   <Icon className="h-5 w-5" aria-hidden="true" />

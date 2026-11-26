@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { portfolio, heroData } from "@/data/portfolio";
 
-export const runtime = "edge";
 export const alt = `${portfolio.name} — Portfolio`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -17,8 +16,9 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background:
-            "radial-gradient(circle at 82% 18%, rgba(129,140,248,0.22), transparent 46%), radial-gradient(circle at 18% 82%, rgba(45,212,191,0.2), transparent 46%), #07090f",
+          backgroundColor: "#07090f",
+          backgroundImage:
+            "radial-gradient(circle at 82% 18%, rgba(129,140,248,0.22), transparent 46%), radial-gradient(circle at 18% 82%, rgba(45,212,191,0.2), transparent 46%)",
           color: "#f8fafc",
           fontFamily: "sans-serif",
         }}

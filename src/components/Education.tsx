@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 
 export function Education() {
   return (
-    <section id="education" className="relative py-20 sm:py-24">
+    <section id="education" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Academic Background"
@@ -21,7 +21,7 @@ export function Education() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="relative mt-14 space-y-8 pl-6 sm:pl-10"
+          className="relative mt-10 space-y-6 pl-6 sm:mt-14 sm:space-y-8 sm:pl-10"
         >
           {/* Vertical animated timeline rail */}
           <div
@@ -54,7 +54,7 @@ export function Education() {
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="glass-panel glass-panel-hover rounded-2xl p-6 sm:p-7"
+                className="glass-panel glass-panel-hover rounded-2xl p-5 sm:p-7"
               >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div>

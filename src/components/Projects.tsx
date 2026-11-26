@@ -14,7 +14,7 @@ export function Projects() {
   );
 
   return (
-    <section id="projects" className="relative py-20 sm:py-24">
+    <section id="projects" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Featured Work"
@@ -27,7 +27,7 @@ export function Projects() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="mt-12 grid gap-6 lg:grid-cols-3"
+          className="mt-10 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-3"
         >
           {projectsData.map((project) => (
             <ProjectCard

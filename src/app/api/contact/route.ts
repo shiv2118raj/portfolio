@@ -38,7 +38,7 @@ export async function POST(request: Request) {
           ok: false,
           configured: false,
           error:
-            "Email delivery service is not configured yet. Please use the Email Me button or configure RESEND_API_KEY / Formspree.",
+            "Direct form delivery isn't enabled yet — please use the pre-filled email draft link below or click Email Me.",
         },
         { status: 501 }
       );

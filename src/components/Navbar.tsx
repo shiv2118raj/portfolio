@@ -154,43 +154,53 @@ export function Navbar() {
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-b border-white/[0.08] bg-[#090d16]/95 backdrop-blur-2xl md:hidden"
-          >
-            <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
-              {navItems.map((item, idx) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <motion.li
-                    key={item.id}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.03 }}
-                  >
-                    <a
-                      href={item.href}
-                      onClick={(e) => handleNavClick(e, item.id)}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
-                        isActive
-                          ? "border border-teal-400/25 bg-teal-400/10 text-teal-300"
-                          : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
-                      }`}
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 top-[64px] -z-10 bg-black/50 backdrop-blur-sm md:hidden"
+            />
+            <motion.div
+              id="mobile-navigation"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden border-b border-white/[0.08] bg-[#090d16]/95 backdrop-blur-2xl md:hidden"
+            >
+              <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3.5">
+                {navItems.map((item, idx) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <motion.li
+                      key={item.id}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.03 }}
                     >
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-teal-400 shadow-[0_0_8px_#2dd4bf]" />
-                      )}
-                    </a>
-                  </motion.li>
-                );
-              })}
-            </ul>
-          </motion.div>
+                      <a
+                        href={item.href}
+                        onClick={(e) => handleNavClick(e, item.id)}
+                        className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                          isActive
+                            ? "border border-teal-400/25 bg-teal-400/10 text-teal-300"
+                            : "text-slate-300 hover:bg-white/[0.04] hover:text-white"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {isActive && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-teal-400 shadow-[0_0_8px_#2dd4bf]" />
+                        )}
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

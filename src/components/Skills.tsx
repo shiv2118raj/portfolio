@@ -78,7 +78,7 @@ export function Skills() {
       : skillCategories.filter((cat) => cat.id === selectedCategory);
 
   return (
-    <section id="skills" className="relative py-20 sm:py-24">
+    <section id="skills" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
@@ -91,12 +91,12 @@ export function Skills() {
           <div
             role="group"
             aria-label="Filter skills by category"
-            className="flex flex-wrap gap-2"
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
           >
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
-              className={`rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
+              className={`min-h-[38px] shrink-0 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
                 selectedCategory === "all"
                   ? "border-teal-400/45 bg-teal-400/12 text-teal-200 shadow-[0_0_16px_rgba(45,212,191,0.16)]"
                   : "border-white/[0.08] bg-[#0f131c]/70 text-slate-400 hover:border-white/[0.16] hover:text-slate-200"
@@ -109,7 +109,7 @@ export function Skills() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
+                className={`min-h-[38px] shrink-0 rounded-xl border px-3.5 py-2 text-xs font-medium transition-all ${
                   selectedCategory === cat.id
                     ? "border-teal-400/45 bg-teal-400/12 text-teal-200 shadow-[0_0_16px_rgba(45,212,191,0.16)]"
                     : "border-white/[0.08] bg-[#0f131c]/70 text-slate-400 hover:border-white/[0.16] hover:text-slate-200"
@@ -127,7 +127,7 @@ export function Skills() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="mt-12 grid gap-6 md:grid-cols-2"
+          className="mt-10 grid gap-5 sm:mt-12 sm:gap-6 md:grid-cols-2"
         >
           {visibleCategories.map((category, idx) => {
             const Icon = categoryIconMap[category.id];
@@ -143,17 +143,17 @@ export function Skills() {
                 variants={fadeInUp}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25 }}
-                className={`group glass-panel rounded-2xl p-6 transition-all duration-300 ${styles.border} ${styles.glow} ${spanFull}`}
+                className={`group glass-panel rounded-2xl p-4 transition-all duration-300 sm:p-6 ${styles.border} ${styles.glow} ${spanFull}`}
               >
-                <div className="mb-5 flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3.5">
+                <div className="mb-4 flex items-start justify-between gap-3 sm:mb-5 sm:gap-4">
+                  <div className="flex items-center gap-3 sm:gap-3.5">
                     <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl border ${styles.iconBg}`}
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border sm:h-11 sm:w-11 ${styles.iconBg}`}
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-slate-50">
+                      <h3 className="font-display text-base font-semibold text-slate-50 sm:text-lg">
                         {category.title}
                       </h3>
                       <p className="text-xs text-slate-400">
@@ -161,24 +161,24 @@ export function Skills() {
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-full border border-white/[0.08] bg-[#090d16]/85 px-2.5 py-1 font-mono text-[11px] text-slate-400">
+                  <span className="shrink-0 rounded-full border border-white/[0.08] bg-[#090d16]/85 px-2.5 py-1 font-mono text-[11px] text-slate-400">
                     {category.items.length} skills
                   </span>
                 </div>
 
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2 sm:gap-2.5">
                   {category.items.map((skill) => (
                     <motion.div
                       key={skill.name}
                       whileHover={{ scale: 1.03, y: -2 }}
                       transition={{ duration: 0.16 }}
-                      className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-[#0a0e18]/85 px-3 py-2 transition-colors hover:border-white/[0.18]"
+                      className="flex items-center gap-1.5 rounded-xl border border-white/[0.07] bg-[#0a0e18]/85 px-2.5 py-1.5 transition-colors hover:border-white/[0.18] sm:gap-2 sm:px-3 sm:py-2"
                     >
                       <Sparkles
-                        className="h-3 w-3 text-slate-500 transition-colors group-hover:text-teal-400"
+                        className="h-3 w-3 shrink-0 text-slate-500 transition-colors group-hover:text-teal-400"
                         aria-hidden="true"
                       />
-                      <span className="text-sm font-medium text-slate-100">
+                      <span className="text-xs font-medium text-slate-100 sm:text-sm">
                         {skill.name}
                       </span>
                       <span
